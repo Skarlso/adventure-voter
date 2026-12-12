@@ -1,6 +1,6 @@
 module github.com/skarlso/kube_adventures/voting
 
-go 1.26.2
+go 1.27.5
 
 require (
 	github.com/yuin/goldmark v1.7.13
