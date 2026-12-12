@@ -1,7 +1,6 @@
 version: "2"
 
 run:
-  go: "1.26"
   timeout: 10m
   tests: false
   allow-parallel-runners: true
@@ -18,22 +17,27 @@ linters:
     - dogsled
     - dupl             # Check code duplications.
     - exhaustive       # Doesn't really make sense.
+    - exhaustruct_v5
     - exhaustruct      # Doesn't really make sense.
     - forcetypeassert  # Priority: that can lead to serious crashes.
     - funcorder
     - funlen           # Break long functions.
+    - godoclint
     - gochecknoglobals
     - gochecknoinits   # Init functions cause an import to have side effects,
+    - goconst
+    - gomodguard
     - err113
     - interfacebloat
     - ireturn          # Accept interface, return concrate.
     - lll
     - loggercheck         # Doesn't really make sense.
+    - mnd
     - nestif           # Some nexted if statements are 8 or 9 deep.
     - nilnil           # A function should return either something valuable
     - noinlineerr
+    - nolintlint
     - nonamedreturns   # Either named return, or use simply `return`.
-    - mnd
     - paralleltest
     - rowserrcheck
     - sqlclosecheck
@@ -44,6 +48,7 @@ linters:
     - wastedassign
     - wrapcheck
     - wsl
+    - wsl_v5
 
   settings:
     funlen:
@@ -71,9 +76,3 @@ linters:
 
     lll:
       line-length: 120
-
-  exclusions:
-    paths:
-      - v1beta1/types_jsonschema.go
-      - v1beta1/marshal.go
-      - v1beta1/marshal_test.go
